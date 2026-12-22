@@ -268,9 +268,9 @@ public abstract class MatrixBenchmarkOperation implements SuperSuite {
     public enum Size {
 
         /**
-         * 100–10000, the native code libraries with ojAlgo-JVM as a pure Java reference – the other pure Java
-         * libraries would take hours per invocation at the largest sizes. A single invocation can take
-         * minutes, ops/min, and fewer iterations (each lasts at least one invocation).
+         * 100–10000, the native code libraries with ojAlgo-JVM and EJML as pure Java references – the other
+         * pure Java libraries would take hours per invocation at the largest sizes. A single invocation can
+         * take minutes, ops/min, and fewer iterations (each lasts at least one invocation).
          */
         LARGE(new String[] { "100", "128", "200", "256", "500", "512", "1000", "1024", "2000", "2048", "4096", "5000", "8192", "10000" },
                 new String[] { "EJML", "ojAlgo-JVM", "ojAlgo-Native", "SMILE-Native" }, TimeUnit.MINUTES, 1, new TimeValue(1L, TimeUnit.MINUTES), 2, 3,
