@@ -36,6 +36,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.Set;
 import java.util.regex.Pattern;
 
+import org.ojalgo.benchmark.suite.SuperSuite;
 import org.openjdk.jmh.annotations.Fork;
 import org.openjdk.jmh.annotations.Mode;
 import org.openjdk.jmh.annotations.Param;
@@ -55,7 +56,8 @@ import org.openjdk.jmh.runner.options.TimeValue;
  * is decided by the library being benchmarked – "ojAlgo-JVM"/"SMILE-JVM" (pure Java) or
  * "ojAlgo-Native"/"SMILE-Native".
  * <p>
- * The benchmarks (subclasses) inherit the state scope as well as the "dim" and "lib" parameters.
+ * The benchmarks (subclasses) inherit the state scope as well as the "dim" and "lib" parameters. They also
+ * inherit membership of the {@link SuperSuite}, the suite of all benchmarks.
  * <p>
  * Rules that apply to all benchmarks:
  * <ul>
@@ -78,7 +80,7 @@ import org.openjdk.jmh.runner.options.TimeValue;
  */
 @Fork(jvmArgsAppend = "--enable-native-access=ALL-UNNAMED")
 @State(Scope.Benchmark)
-public abstract class MatrixBenchmarkOperation {
+public abstract class MatrixBenchmarkOperation implements SuperSuite {
 
     @FunctionalInterface
     public interface DecompositionOperation<I, T extends I> {

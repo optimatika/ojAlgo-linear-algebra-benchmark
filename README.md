@@ -51,6 +51,7 @@ A suite is a sub-interface of `BenchmarkSuite`, and a benchmark belongs to the s
 
 | Suite | Benchmarks |
 |-------|------------|
+| `SuperSuite` | All 30 benchmarks, also those that aren't in any other suite. `MatrixBenchmarkOperation` implements it, so every benchmark inherits it, and new ones are included automatically. |
 | `JavaMatrixBenchmark` | The 12 benchmarks corresponding to the Java Matrix Benchmark. |
 | `DecompositionSuite` | The major decompositions, of square matrices, each extracting its factors: `DecomposeCholesky`, `DecomposeLU`, `DecomposeQR`, `DecomposeEvD` (symmetric) and `DecomposeSVD`. |
 | `WorkloadSuite` | 17 benchmarks of what real world code does. Each is defined by a problem and the result it must deliver, not by an algorithm, and each computational kernel is covered about once – LU only by `GeneralSolve`. Nothing asks for an inverse, or for the factors of a decomposition, unless the application needs them. Kernels: `FillByMultiplying`, `MultiplyTransposedLeft`, `MultiplyMatrixVector`, `MultiplyTransposedMatrixVector`, `Gram`. Solve: `GeneralSolve`, `SymmetricSolve`, `SymmetricIndefiniteSolve`, `LeastSquaresSolver`, `MinimumNormSolve`, `RepeatedSolve`. Spectral: `SymmetricEigenvalues`, `DecomposeEvD`, `SingularValues`, `ThinSVD`. Composite: `KalmanFilter`, `RidgeRegression`. |
