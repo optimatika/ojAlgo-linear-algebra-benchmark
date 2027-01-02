@@ -1225,8 +1225,8 @@ public abstract class MatrixBenchmarkOperation implements SuperSuite {
         double[] coordinates = MatrixBenchmarkOperation.random(rank);
         double normOrthogonal = this.norm(orthogonal);
         MatrixBenchmarkOperation.check("Q",
-                MatrixBenchmarkOperation.norm(
-                        MatrixBenchmarkOperation.subtract(this.multiply(orthogonal, true, this.multiply(orthogonal, false, coordinates)), coordinates)),
+                MatrixBenchmarkOperation
+                        .norm(MatrixBenchmarkOperation.subtract(this.multiply(orthogonal, true, this.multiply(orthogonal, false, coordinates)), coordinates)),
                 nbRows * normOrthogonal * normOrthogonal * MatrixBenchmarkOperation.norm(coordinates));
     }
 
